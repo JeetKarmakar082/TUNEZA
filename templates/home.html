@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TUNEZA 2.0 - {% block title %}{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <style>
+        .pxe {
+            width: -webkit-fill-available;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="hdiv1">
+            <div class="hsubdiv1">
+                <a href="#"><img src="{%static 'tuneza.jpg' %}" alt="icon" /> </a>
+            </div>
+            <nav class="hsubdiv2">
+                <ul class="list-items">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <!-- <div class="lup"> <a href="{% url 'signup' %}" target="_blank">Sign up</a></div> -->
+                    {% if user.is_authenticated %}
+                    <li><a href="{% url 'music' %}">Songs</a></li>
+                    <li><a href="{% url 'playlist' %}">Playlists</a></li>
+                    <li><a href="{% url 'room' %}">Rooms</a></li>
+                    <li><a href="{% url 'logout' %}">Logout</a></li>
+                    {% else %}
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                    <li><a href="{% url 'signup' %}">Signup</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+            <div class="hsubdiv3">
+                <a href="{% url 'contact_us' %}" class="contact-us">Contact us</a>
+            </div>
+        </div>
+        <!-- <div class="container" style="display:flex; align-items:center; justify-content:space-between;">
+        <div class="logo"><a href="{% url 'music' %}" style="text-decoration:none; color:inherit;">🎵 <strong>TUNEZA 2.0</strong></a></div>
+        <nav>
+            <ul style="display:flex; list-style:none; gap:18px;">
+                <li><a href="{% url 'music' %}">Music</a></li>
+                <li><a href="{% url 'playlist' %}">My Playlist</a></li>
+                <li><a href="{% url 'room' %}">Rooms</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'logout' %}">Logout</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                    <li><a href="{% url 'signup' %}">Signup</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div> -->
+    </header>
+
+    <div>
+        <img src="{%static 'photo-1594623930572-300a3011d9ae.jpeg' %}" alt="" class="pxe">
+    </div>
+    <!-- <main style="padding: 20px;">
+        <div class="container">
+            {% if messages %}
+            <div style="max-width:900px; margin:auto;">
+                {% for message in messages %}
+                <div style="background: rgba(0,0,0,0.6); padding:10px; border-radius:6px; margin-bottom:10px;">{{
+                    message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main> -->
+
+    <footer>
+        <div class="footer">
+            <div class="f-p-1">
+                <img src="{%static 'tuneza.jpg' %}" alt="image" />
+                <p>
+                    At TUNEZA, we try to provide world class music streaming service with huge music library of
+                    different genres and
+                    world class artists.
+                </p>
+            </div>
+            <div class="f-p-2">
+                <ul>
+                    <li><a href="#">blogs</a></li>
+                    <li><a href="#">security</a></li>
+                    <li><a href="#">carrers</a></li>
+                </ul>
+            </div>
+            <div class="f-p-3">
+                <ul>
+                    <li><a href="#">contact us</a></li>
+                    <li><a href="#">privacy policy</a></li>
+                    <li><a href="#">terms & condition</a></li>
+                </ul>
+            </div>
+            <div class="f-p-4">
+                <ul>
+                    <li>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </li>
+                    <li>
+                        <a href=""><i class="fa-brands fa-instagram"></i></a>
+                    </li>
+                    <li><a href=""><i class="fa-regular fa-envelope"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <!--footer- sec -2-->
+        <div class="foot-sec2">
+            <div>
+                <p class="t-p">
+                    © 2025 TUNEZA. All Rights Reserved By team TUNEZA.
+                </p>
+            </div>
+            <div class="up-arrow"><a href="#">↑</a></div>
+        </div>
+        <!-- <div class="container">
+        <p>© 2025 TUNEZA 2.0 | Built with ❤️ using Django</p>
+    </div> -->
+    </footer>
+
+</body>
+
+</html>
